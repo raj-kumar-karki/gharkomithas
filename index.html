@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#254b38">
+  <meta name="description" content="Shop traditional Nepali homemade foods from Ghar Ko Swad. Fresh, authentic and lovingly prepared.">
+  <title>Ghar Ko Swad | Homemade Nepali Goodness</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root{--green:#254b38;--green2:#35694d;--cream:#fbf8f1;--gold:#d6a85f;--ink:#243129;--muted:#718077;--line:#e9e5da;--white:#fff;--shadow:0 16px 45px rgba(35,55,42,.09)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .topline{background:#1c392b;color:#e9e4d7;text-align:center;padding:8px 16px;font-size:.78rem;letter-spacing:.08em}
+    header{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(37,75,56,.1)}
+    .nav-wrap{max-width:1180px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--green)}
+    .brand-mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:#f5d99f;display:grid;place-items:center;font-size:22px}
+    .brand-name{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:800;line-height:1.1}
+    .brand-tag{font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    nav{display:flex;align-items:center;gap:8px}
+    .nav-link{border:0;background:transparent;color:#46554b;padding:10px 13px;border-radius:999px;font-weight:600;font-size:.91rem}
+    .nav-link:hover,.nav-link.active{background:#eaf0e8;color:var(--green)}
+    .cart-nav{background:var(--green);color:white}
+    .cart-nav:hover{background:var(--green2);color:white}
+    .cart-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--gold);color:#2b382e;font-size:.72rem;margin-left:4px}
+    .menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 11px;color:var(--green)}
+    main{max-width:1180px;margin:auto;padding:30px 24px 70px}
+    .hero{position:relative;overflow:hidden;min-height:430px;border-radius:28px;background:linear-gradient(110deg,rgba(22,52,36,.93),rgba(37,75,56,.72)),url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;display:flex;align-items:center;padding:clamp(30px,7vw,78px);box-shadow:var(--shadow)}
+    .hero-content{max-width:620px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;font-weight:700;color:#f2d49b;margin-bottom:18px}
+    .eyebrow:before{content:"";width:30px;height:1px;background:currentColor}
+    h1,h2,h3{font-family:'Playfair Display',serif}
+    .hero h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.06;margin-bottom:20px;max-width:590px}
+    .hero p{font-size:1.06rem;color:#f0f1e9;max-width:510px;margin-bottom:29px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 23px;background:var(--gold);color:#25382b;font-weight:700;text-decoration:none;transition:.2s;box-shadow:0 7px 18px #00000016}
+    .btn:hover{transform:translateY(-2px);background:#e5bd7b}
+    .btn-primary{background:var(--green);color:white}
+    .btn-primary:hover{background:var(--green2)}
+    .btn-outline{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--green)}
+    .trust-row{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;color:#f4eee0;font-size:.83rem}
+    .trust-row span:before{content:"✓";color:#f2d49b;font-weight:800;margin-right:7px}
+    .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:85px 4%}
+    .intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--green);margin-bottom:16px}
+    .intro p{color:var(--muted);margin-bottom:14px}
+    .intro-art{min-height:280px;border-radius:24px;background:linear-gradient(135deg,#e9dfc9,#d9e3d5);display:grid;place-items:center;position:relative;overflow:hidden}
+    .intro-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+    .intro-badge{position:absolute;bottom:18px;left:18px;background:white;padding:12px 17px;border-radius:14px;color:var(--green);font-weight:700;box-shadow:var(--shadow)}
+    .section{padding:25px 0 70px}
+    .section-heading{text-align:center;margin-bottom:28px}
+    .section-heading p{color:var(--muted)}
+    .toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:0 0 22px;flex-wrap:wrap}
+    .search{flex:1;min-width:220px;max-width:390px;position:relative}
+    .search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 17px 12px 43px;background:white;outline:none}
+    .search:before{content:"⌕";position:absolute;left:17px;top:5px;font-size:1.6rem;color:var(--muted)}
+    .category{border:1px solid var(--line);background:white;color:var(--green);padding:10px 15px;border-radius:999px}
+    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+    .product-card{background:white;border:1px solid #eeeae1;border-radius:20px;overflow:hidden;transition:.25s;box-shadow:0 7px 24px rgba(35,55,42,.045)}
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-image{height:230px;background:#eee8db;position:relative;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .product-card:hover .product-image img{transform:scale(1.04)}
+    .product-tag{position:absolute;top:14px;left:14px;background:#fffdf5eF;color:var(--green);padding:6px 11px;border-radius:99px;font-size:.72rem;font-weight:700}
+    .product-info{padding:19px}
+    .product-info h3{font-size:1.28rem;color:var(--green);margin-bottom:4px}
+    .product-desc{font-size:.87rem;color:var(--muted);min-height:44px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+    .price{font-size:1.17rem;font-weight:800;color:var(--green)}
+    .unit{font-size:.75rem;color:var(--muted);font-weight:500}
+    .qty-add{display:flex;gap:8px;align-items:center}
+    .qty-add input{width:55px;padding:9px 5px;border:1px solid var(--line);border-radius:9px;text-align:center}
+    .add-btn{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 13px;font-weight:700}
+    .add-btn:hover{background:var(--green2)}
+    .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:16px}
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 70px}
+    .value-card{padding:22px;background:#eef1e9;border-radius:17px;text-align:center}
+    .value-icon{font-size:1.6rem;margin-bottom:7px}
+    .value-card h3{color:var(--green);font-size:1.12rem;margin-bottom:5px}
+    .value-card p{color:var(--muted);font-size:.85rem}
+    .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);max-width:850px;margin:0 auto}
+    .page-title{text-align:center;color:var(--green);font-size:2.3rem;margin:15px 0 25px}
+    .cart-row{display:grid;grid-template-columns:1fr auto auto;gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+    .cart-row strong{color:var(--green)}
+    .cart-row small{display:block;color:var(--muted)}
+    .quantity-controls{display:flex;align-items:center;gap:9px}
+    .quantity-controls button,.remove-btn{border:1px solid var(--line);background:#f8f7f2;border-radius:8px;padding:5px 10px;color:var(--green)}
+    .remove-btn{color:#a33d32}
+    .cart-total{display:flex;justify-content:space-between;padding:22px 0;font-size:1.25rem;font-weight:800;color:var(--green)}
+    .cart-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.84rem;font-weight:700;color:#45564a}
+    .field input,.field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fffefa;outline:none}
+    .field input:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #35694d18}
+    .field textarea{min-height:100px;resize:vertical}
+    .order-summary{background:#f4f5ef;border-radius:13px;padding:16px;margin:15px 0 22px;color:#526156}
+    .order-summary strong{color:var(--green)}
+    .notice{font-size:.8rem;color:var(--muted);margin-top:12px}
+    .status{display:none;margin:15px 0;padding:12px 15px;border-radius:10px;font-size:.9rem}
+    .status.show{display:block}.status.error{background:#fff0ed;color:#9b342a}.status.success{background:#edf6ed;color:#285d38}
+    footer{background:#1c392b;color:#e9e4d7;padding:45px 24px 22px}
+    .footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+    footer h3{font-size:1.5rem;color:#f2d49b;margin-bottom:10px}
+    footer p,footer a{color:#d0d8ce;font-size:.88rem;text-decoration:none}
+    footer a:hover{color:#f2d49b}
+    .footer-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid #ffffff22;padding-top:17px;text-align:center;font-size:.78rem;color:#aebbb0}
+    .page{display:none}.page.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    @media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{gap:25px}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}}
+    @media(max-width:620px){.nav-wrap{padding:12px 17px}.menu-toggle{display:block}nav{display:none;position:absolute;top:70px;left:12px;right:12px;padding:12px;background:var(--cream);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}nav.open{display:flex}.nav-link{text-align:left}.hero{min-height:450px;border-radius:20px;padding:30px 24px}.hero h1{font-size:2.7rem}main{padding:20px 16px 50px}.intro{grid-template-columns:1fr;padding:60px 2%}.intro-art{min-height:220px}.products{grid-template-columns:1fr}.product-image{height:245px}.values{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cart-row{grid-template-columns:1fr auto}.cart-row .quantity-controls{grid-column:1}.cart-row .remove-btn{grid-column:2;grid-row:1/3}.footer-inner{grid-template-columns:1fr}.footer-inner>div:first-child{grid-column:auto}.cart-actions .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="topline">A little taste of home, made with love in Nepal</div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Ghar Ko Swad home">
+        <span class="brand-mark">✿</span>
+        <span><span class="brand-name">Ghar Ko Swad</span><span class="brand-tag" style="display:block">Homemade Nepali Goodness</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="products">Our Products</button>
+        <button class="nav-link cart-nav" data-page="cart">My Cart <span class="cart-count" id="cartCount">0</span></button>
+        <button class="nav-link" data-page="order">Checkout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Authentic • Homemade • Nepali</div>
+          <h1>Traditional taste.<br>Made with love.</h1>
+          <p>Bring the comforting flavours of a Nepali kitchen to your table with our carefully prepared homemade favourites.</p>
+          <button class="btn" data-go="products">Explore our products <span>→</span></button>
+          <div class="trust-row"><span>Homemade goodness</span><span>Authentic flavours</span><span>Made with care</span></div>
+        </div>
+      </div>
+      <section class="intro">
+        <div>
+          <div class="eyebrow" style="color:var(--green2)">Our story</div>
+          <h2>A familiar taste, wherever you call home.</h2>
+          <p>Ghar Ko Swad is a small homemade food business inspired by the rich food traditions of Nepal. We make much-loved favourites such as Buff Sukuti, Buff Pickle and Gundruk.</p>
+          <p>Our goal is simple: share honest homemade flavour, thoughtful quality and the warmth of food made with care.</p>
+          <button class="btn btn-primary" data-go="products">Shop homemade favourites</button>
+        </div>
+        <div class="intro-art">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="A colourful spread of freshly prepared food" loading="lazy">
+          <div class="intro-badge">♥ Made with care, shared with joy</div>
+        </div>
+      </section>
+      <div class="values">
+        <div class="value-card"><div class="value-icon">🌿</div><h3>Homemade care</h3><p>Prepared with attention and a love for traditional food.</p></div>
+        <div class="value-card"><div class="value-icon">🥣</div><h3>Traditional flavour</h3><p>Inspired by the tastes and food culture of Nepal.</p></div>
+        <div class="value-card"><div class="value-icon">♡</div><h3>Small business, big heart</h3><p>Thank you for supporting our local homemade food business.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="products">
+      <div class="section">
+        <div class="section-heading"><div class="eyebrow" style="color:var(--green2)">From our kitchen to yours</div><h2>Our Homemade Favourites</h2><p>Choose something delicious and add it to your cart.</p></div>
+        <div class="toolbar">
+          <div class="search"><input id="searchInput" type="search" placeholder="Search our products..." aria-label="Search products"></div>
+          <select class="category" id="sortSelect" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select>
+        </div>
+        <div class="products" id="productList"></div>
+      </div>
+    </section>
+
+    <section class="page" id="cart">
+      <h2 class="page-title">Your Shopping Cart</h2>
+      <div class="panel">
+        <div id="cartItems"></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+        <div class="cart-actions"><button class="btn btn-outline" data-go="products">← Continue shopping</button><button class="btn btn-primary" id="checkoutBtn">Continue to checkout →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="order">
+      <h2 class="page-title">Complete Your Order</h2>
+      <div class="panel">
+        <h3 style="color:var(--green);font-size:1.35rem">Order summary</h3>
+        <div class="order-summary" id="orderSummary">Your cart is empty.</div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" placeholder="Your full name" required maxlength="100"></div>
+            <div class="field"><label for="customerPhone">Phone number *</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="98XXXXXXXX" required maxlength="25"></div>
+            <div class="field full"><label for="customerEmail">Your email (optional)</label><input id="customerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field full"><label for="customerAddress">Delivery address *</label><textarea id="customerAddress" name="address" autocomplete="street-address" placeholder="House, street, area, city..." required maxlength="500"></textarea></div>
+            <div class="field full"><label for="customerMessage">Additional message (optional)</label><textarea id="customerMessage" name="message" placeholder="Any delivery instructions or special requests?" maxlength="1000"></textarea></div>
+          </div>
+          <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" id="submitOrder" style="width:100%">Send order to Ghar Ko Swad <span>→</span></button>
+          <p class="notice">Your order details will be emailed to our store. We will contact you to confirm the order and delivery.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><h3>Ghar Ko Swad</h3><p>Traditional taste, homemade quality. Thank you for choosing and supporting our small Nepali food business.</p></div>
+      <div><h3>Explore</h3><p><a href="#home" data-page-link="home">Home</a><br><a href="#products" data-page-link="products">Our products</a><br><a href="#cart" data-page-link="cart">Shopping cart</a></p></div>
+      <div><h3>Get in touch</h3><p>Phone: <a href="tel:9863777488">9863777488</a><br>Email orders are sent directly to our store inbox.</p></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Ghar Ko Swad. Made with care in Nepal.</div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Replace this with the Gmail address where you want to RECEIVE orders.
+    // FormSubmit will email a one-time activation link to this address on the first order.
+    const STORE_EMAIL = "jinraj917@gmail.com";
+
+    // Product image paths are relative to this index.html file.
+    // Upload the images folder to the same GitHub repository.
+    const products = [
+      {id:1,name:"Buff Sukuti",price:2250,stock:"Preorder",unit:"500g",image:"images/buff-sukuti.png",description:"A traditional dried meat favourite, full of rich flavour.",tag:"Customer favourite"},
+      {id:2,name:"Buff Pickle",price:1250,stock:"Preorder",unit:"250g",image:"images/buff-pickle.png",description:"A bold, savoury pickle to bring extra flavour to your meals.",tag:"Traditional taste"},
+      {id:3,name:"Gundruk",price:180,stock:"Preorder",unit:"250g",image:"images/gundruk.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"}
+    ];
+
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("gharKoSwadCart") || "[]"); } catch { cart = []; }
+    cart = cart.filter(item => products.some(p => p.id === item.id) && Number.isInteger(item.quantity) && item.quantity > 0);
+
+    const money = value => "Rs. " + Number(value).toLocaleString("en-IN");
+    const productList = document.getElementById("productList");
+
+    function saveCart(){ localStorage.setItem("gharKoSwadCart", JSON.stringify(cart)); }
+    function showPage(pageId){
+      if(!document.getElementById(pageId)) pageId = "home";
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active",p.id===pageId));
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active",b.dataset.page===pageId));
+      document.getElementById("mainNav").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded","false");
+      if(pageId==="cart" || pageId==="order") updateCart();
+      history.replaceState(null,"","#"+pageId);
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+    document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+    document.querySelectorAll("[data-page-link]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.pageLink)}));
+    document.getElementById("menuToggle").addEventListener("click",()=>{
+      const nav=document.getElementById("mainNav"); nav.classList.toggle("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded",String(nav.classList.contains("open")));
+    });
+    document.getElementById("checkoutBtn").addEventListener("click",()=>showPage("order"));
+
+    function displayProducts(){
+      const query=document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort=document.getElementById("sortSelect").value;
+      let list=products.filter(p=>(p.name+" "+p.description).toLowerCase().includes(query));
+      if(sort==="low") list.sort((a,b)=>a.price-b.price);
+      if(sort==="high") list.sort((a,b)=>b.price-a.price);
+      productList.innerHTML=list.length ? list.map(p=>`
+        <article class="product-card">
+          <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/700x500/e9dfc9/254b38?text=${encodeURIComponent(p.name)}'"><span class="product-tag">${p.tag}</span></div>
+          <div class="product-info"><h3>${p.name}</h3><p class="product-desc">${p.description}</p>
+            <div class="product-bottom"><div><div class="price">${money(p.price)}</div><div class="unit">${p.unit} · ${p.stock} available</div></div>
+              <div class="qty-add"><input type="number" id="qty-${p.id}" min="1" max="${p.stock}" value="1" aria-label="Quantity for ${p.name}"><button class="add-btn" data-add="${p.id}">+ Add</button></div>
+            </div>
+          </div>
+        </article>`).join("") : `<div class="empty">No products found. Try another search.</div>`;
+      productList.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addToCart(Number(btn.dataset.add))));
+    }
+    document.getElementById("searchInput").addEventListener("input",displayProducts);
+    document.getElementById("sortSelect").addEventListener("change",displayProducts);
+
+    function addToCart(id){
+      const p=products.find(item=>item.id===id);
+      const input=document.getElementById("qty-"+id);
+      const quantity=Number(input.value);
+      const existing=cart.find(item=>item.id===id);
+      if(!Number.isInteger(quantity)||quantity<1){alert("Please enter a valid quantity.");return;}
+      if(quantity+(existing?.quantity||0)>p.stock){alert("Sorry, the available stock is "+p.stock+".");return;}
+      if(existing) existing.quantity+=quantity; else cart.push({...p,quantity});
+      saveCart();updateCart();alert(p.name+" added to your cart.");
+    }
+    function updateCart(){
+      const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+      const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+      document.getElementById("cartCount").textContent=count;
+      document.getElementById("cartTotal").textContent=money(total);
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(item=>`
+        <div class="cart-row"><div><strong>${item.name}</strong><small>${item.unit} · ${money(item.price)} each</small></div>
+          <div class="quantity-controls"><button data-change="${item.id}" data-delta="-1" aria-label="Decrease ${item.name} quantity">−</button><span>${item.quantity}</span><button data-change="${item.id}" data-delta="1" aria-label="Increase ${item.name} quantity">+</button></div>
+          <button class="remove-btn" data-remove="${item.id}">Remove</button>
+          <small style="grid-column:1/-1;text-align:right">${money(item.price*item.quantity)}</small>
+        </div>`).join(""):`<div class="empty">Your cart is empty. Explore our homemade favourites to get started.</div>`;
+      document.querySelectorAll("[data-change]").forEach(btn=>btn.addEventListener("click",()=>changeQuantity(Number(btn.dataset.change),Number(btn.dataset.delta))));
+      document.querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>removeItem(Number(btn.dataset.remove))));
+      document.getElementById("orderSummary").innerHTML=cart.length?cart.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px;margin:5px 0"><span>${i.name} × ${i.quantity}</span><strong>${money(i.price*i.quantity)}</strong></div>`).join("")+`<hr style="border:0;border-top:1px solid #dfe4d9;margin:12px 0"><div style="display:flex;justify-content:space-between"><strong>Total</strong><strong>${money(total)}</strong></div>`:"Your cart is empty.";
+    }
+    function changeQuantity(id,delta){
+      const item=cart.find(i=>i.id===id);if(!item)return;
+      const p=products.find(i=>i.id===id);const next=item.quantity+delta;
+      if(next<1){removeItem(id);return;}if(next>p.stock){alert("No more stock available.");return;}
+      item.quantity=next;saveCart();updateCart();
+    }
+    function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();updateCart();}
+
+    function setStatus(message,type){
+      const el=document.getElementById("formStatus");el.textContent=message;el.className="status show "+type;
+    }
+    document.getElementById("orderForm").addEventListener("submit",async function(e){
+      e.preventDefault();
+      if(!cart.length){setStatus("Your cart is empty. Please add products before placing an order.","error");showPage("products");return;}
+      if(!STORE_EMAIL || !STORE_EMAIL.includes("@")){
+        setStatus("Please set STORE_EMAIL in the JavaScript section to your Gmail address before accepting orders.","error");return;
+      }
+      const submit=document.getElementById("submitOrder");
+      const name=document.getElementById("customerName").value.trim();
+      const phone=document.getElementById("customerPhone").value.trim();
+      const address=document.getElementById("customerAddress").value.trim();
+      const email=document.getElementById("customerEmail").value.trim();
+      const message=document.getElementById("customerMessage").value.trim();
+      const total=cart.reduce((sum,i)=>sum+i.price*i.quantity,0);
+      const lines=cart.map(i=>`${i.name} (${i.unit}) — Qty: ${i.quantity} — ${money(i.price*i.quantity)}`).join("\n");
+      const payload={
+        _subject:`New Ghar Ko Swad order from ${name}`,
+        _template:"table",
+        Customer:name,
+        Phone:phone,
+        "Customer email":email||"Not provided",
+        "Delivery address":address,
+        "Order items":lines,
+        "Order total":money(total),
+        "Additional message":message||"None"
+      };
+      submit.disabled=true;submit.textContent="Sending your order...";
+      try{
+        const response=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(STORE_EMAIL),{
+          method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)
+        });
+        const result=await response.json();
+        if(!response.ok || result.success===false || result.success==="false") throw new Error(result.message||"The email service could not accept the order.");
+        setStatus("Thank you! Your order has been submitted. We will contact you shortly to confirm it.","success");
+        cart=[];saveCart();updateCart();this.reset();
+      }catch(error){
+        setStatus("We couldn't send the order right now. Please check your internet connection and try again. If this is the first order, check your Gmail inbox for FormSubmit's activation email. ("+error.message+")","error");
+      }finally{submit.disabled=false;submit.innerHTML='Send order to Ghar Ko Swad <span>→</span>';}
+    });
+
+    document.getElementById("year").textContent=new Date().getFullYear();
+    displayProducts();updateCart();
+    const firstPage=location.hash.slice(1);
+    if(["home","products","cart","order"].includes(firstPage))showPage(firstPage);
+  </script>
+</body>
+</html>
