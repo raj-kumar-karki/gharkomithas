@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#254b38">
   <meta name="description" content="Shop traditional Nepali homemade foods from Ghar Ko Swad. Fresh, authentic and lovingly prepared.">
-  <title>Ghar Ko Swad | Homemade Nepali Goodness</title>
+  <title>GHAR KO MITHAS | Homemade Nepali Goodness</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
     :root{--green:#254b38;--green2:#35694d;--cream:#fbf8f1;--gold:#d6a85f;--ink:#243129;--muted:#718077;--line:#e9e5da;--white:#fff;--shadow:0 16px 45px rgba(35,55,42,.09)}
@@ -18,7 +19,24 @@
     header{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(37,75,56,.1)}
     .nav-wrap{max-width:1180px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--green)}
-    .brand-mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:#f5d99f;display:grid;place-items:center;font-size:22px}
+    /*.brand-mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:#f5d99f;display:grid;place-items:center;font-size:22px}*/
+    .brand-mark {
+    width: 54px;
+    height: 54px;
+    background-color: #24543f;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+     }
+
+    .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+     }
     .brand-name{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:800;line-height:1.1}
     .brand-tag{font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
     nav{display:flex;align-items:center;gap:8px}
@@ -46,8 +64,21 @@
     .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:85px 4%}
     .intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;color:var(--green);margin-bottom:16px}
     .intro p{color:var(--muted);margin-bottom:14px}
-    .intro-art{min-height:280px;border-radius:24px;background:linear-gradient(135deg,#e9dfc9,#d9e3d5);display:grid;place-items:center;position:relative;overflow:hidden}
-    .intro-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+    /*.intro-art{min-height:280px;border-radius:24px;background:linear-gradient(135deg,#e9dfc9,#d9e3d5);display:grid;place-items:center;position:relative;overflow:hidden}*/
+    /*.intro-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}*/
+    .intro-art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.intro-art video {
+    width: 100%;
+    height: 350px;
+    display: block;
+    object-fit: cover;
+    border-radius: 30px;
+}
     .intro-badge{position:absolute;bottom:18px;left:18px;background:white;padding:12px 17px;border-radius:14px;color:var(--green);font-weight:700;box-shadow:var(--shadow)}
     .section{padding:25px 0 70px}
     .section-heading{text-align:center;margin-bottom:28px}
@@ -119,8 +150,8 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#home" aria-label="Ghar Ko Swad home">
-        <span class="brand-mark">✿</span>
-        <span><span class="brand-name">Ghar Ko Swad</span><span class="brand-tag" style="display:block">Homemade Nepali Goodness</span></span>
+        <span class="brand-mark"><img src="images/logo.png" alt="RKJING Logo"></span>
+        <span><span class="brand-name">GHAR KO MITHAS</span><span class="brand-tag" style="display:block">Homemade Nepali Goodness</span></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav id="mainNav">
@@ -147,13 +178,17 @@
         <div>
           <div class="eyebrow" style="color:var(--green2)">Our story</div>
           <h2>A familiar taste, wherever you call home.</h2>
-          <p>Ghar Ko Swad is a small homemade food business inspired by the rich food traditions of Nepal. We make much-loved favourites such as Buff Sukuti, Buff Pickle and Gundruk.</p>
+          <p>GHAR KO MITHAS is a small homemade food business inspired by the rich food traditions of Nepal. We make much-loved favourites such as Buff Sukuti, Buff Pickle and Gundruk.</p>
           <p>Our goal is simple: share honest homemade flavour, thoughtful quality and the warmth of food made with care.</p>
           <button class="btn btn-primary" data-go="products">Shop homemade favourites</button>
         </div>
         <div class="intro-art">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="A colourful spread of freshly prepared food" loading="lazy">
-          <div class="intro-badge">♥ Made with care, shared with joy</div>
+          <!-- <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="A colourful spread of freshly prepared food" loading="lazy"> -->
+          <video autoplay muted loop playsinline preload="metadata">
+    <source src="./videos/intro-video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+          <!-- <div class="intro-badge">♥ Made with care, shared with joy</div> -->
         </div>
       </section>
       <div class="values">
@@ -197,7 +232,7 @@
             <div class="field full"><label for="customerMessage">Additional message (optional)</label><textarea id="customerMessage" name="message" placeholder="Any delivery instructions or special requests?" maxlength="1000"></textarea></div>
           </div>
           <div class="status" id="formStatus" role="status" aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary" id="submitOrder" style="width:100%">Send order to Ghar Ko Swad <span>→</span></button>
+          <button type="submit" class="btn btn-primary" id="submitOrder" style="width:100%">Send order to GHAR KO MITHAS<span>→</span></button>
           <p class="notice">Your order details will be emailed to our store. We will contact you to confirm the order and delivery.</p>
         </form>
       </div>
@@ -206,11 +241,13 @@
 
   <footer>
     <div class="footer-inner">
-      <div><h3>Ghar Ko Swad</h3><p>Traditional taste, homemade quality. Thank you for choosing and supporting our small Nepali food business.</p></div>
+      <div><h3>GHAR KO MITHAS</h3><p>Traditional taste, homemade quality. Thank you for choosing and supporting our small Nepali food business.</p></div>
       <div><h3>Explore</h3><p><a href="#home" data-page-link="home">Home</a><br><a href="#products" data-page-link="products">Our products</a><br><a href="#cart" data-page-link="cart">Shopping cart</a></p></div>
-      <div><h3>Get in touch</h3><p>Founder: <a href="https://www.rajkumarkarki.com.np/">Raj Kumar Karki</a><br><p>Phone: <a href="tel:9863777488">9863777488</a><br>Email orders are sent directly to our store inbox.</p></div>
+      <div><h3>Get in touch</h3><p>Founder: <a href="https://www.rajkumarkarki.com.np/">Raj Kumar Karki</a><br><p>Phone: <a href="tel:9863777488">9863777488</a><br>
+        <p>Location: <a href="https://www.google.com/maps/place/27%C2%B034'20.6%22N+85%C2%B021'02.1%22E/@27.572396,85.350572,823m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d27.572396!4d85.350572?entry=ttu&g_ep=EgoyMDI2MTEyMi4wIKXMDSoASAFQAw%3D%3D">Lele, Lalitpur (Godawari-05)</a><br>
+      Email orders are sent directly to our store inbox.</p></div>
     </div>
-    <div class="footer-bottom">© <span id="year"></span> Ghar Ko Swad. Made with care in Nepal.</div>
+    <div class="footer-bottom">© <span id="year"></span> GHAR KO MITHAS. Made with care in Nepal.</div>
   </footer>
 
   <script>
@@ -221,9 +258,13 @@
     // Product image paths are relative to this index.html file.
     // Upload the images folder to the same GitHub repository.
     const products = [
-      {id:1,name:"Buff Sukuti",price:2250,stock:"Preorder",unit:"500g",image:"images/buff-sukuti.png",description:"A traditional dried meat favourite, full of rich flavour.",tag:"Customer favourite"},
-      {id:2,name:"Buff Pickle",price:1250,stock:"Preorder",unit:"250g",image:"images/buff-pickle.png",description:"A bold, savoury pickle to bring extra flavour to your meals.",tag:"Traditional taste"},
-      {id:3,name:"Gundruk",price:180,stock:"Preorder",unit:"250g",image:"images/gundruk.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"}
+      {id:1,name:"Buff Sukuti",price:1500,stock:"Preorder",unit:"500g",image:"images/sukuti.png",description:"A traditional dried meat favourite, full of rich flavour.",tag:"Customer favourite"},
+      {id:2,name:"Pickle - Buff",price:1200,stock:"Preorder",unit:"250g",image:"images/buffpickle1.png",description:"A bold, savoury pickle to bring extra flavour to your meals.",tag:"Traditional taste"},
+      {id:3,name:"Pickle - Buff Sukuti",price:1300,stock:"Preorder",unit:"250g",image:"images/sukutipickle1.png",description:"A bold, savoury pickle to bring extra flavour to your meals.",tag:"Traditional taste"},
+      {id:4,name:"Gundruk - Rayo",price:100,stock:"Preorder",unit:"250g",image:"images/rayo1.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"},
+      {id:5,name:"Gundruk - Tori",price:100,stock:"Preorder",unit:"250g",image:"images/tori1.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"},
+      // {id:6,name:"Gundruk - Sano Tori",price:100,stock:"Preorder",unit:"100g",image:"images/tori.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"},
+      {id:6,name:"Dry Jimbu",price:200,stock:"Preorder",unit:"250g",image:"images/jimbu1.png",description:"A much-loved Nepali fermented leafy green delicacy.",tag:"Nepali classic"}
     ];
 
     let cart = [];
